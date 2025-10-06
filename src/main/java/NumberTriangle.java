@@ -131,7 +131,7 @@ public class NumberTriangle {
             if (top == null) {
                 top = currTriangles.get(0);
             }
-            if (parentTriangles != null) {
+            if (!parentTriangles.isEmpty()) {
                 for (int i = 0; i < parentTriangles.size(); i++) {
                     parentTriangles.get(i).setLeft(currTriangles.get(i));
                     parentTriangles.get(i).setRight(currTriangles.get(i + 1));
