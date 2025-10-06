@@ -1,4 +1,5 @@
 import java.io.*;
+import java.util.ArrayList;
 
 /**
  * This is the provided NumberTriangle class to be used in this coding task.
@@ -116,23 +117,27 @@ public class NumberTriangle {
         // are more convenient to work with when reading the file contents.
         InputStream inputStream = NumberTriangle.class.getClassLoader().getResourceAsStream(fname);
         BufferedReader br = new BufferedReader(new InputStreamReader(inputStream));
-
-
-        // TODO define any variables that you want to use to store things
-
-        // will need to return the top of the NumberTriangle,
-        // so might want a variable for that.
         NumberTriangle top = null;
+        ArrayList<NumberTriangle> parentTriangles = new ArrayList<>();
+
 
         String line = br.readLine();
         while (line != null) {
-
-            // remove when done; this line is included so running starter code prints the contents of the file
-            System.out.println(line);
-
-            // TODO process the line
-
-            //read the next line
+            ArrayList<NumberTriangle> currTriangles = new ArrayList<>();
+            String[] row = line.split(" ");
+            for (String s : row) {
+                currTriangles.add(new NumberTriangle(Integer.parseInt(s)));
+            }
+            if (top == null) {
+                top = currTriangles.get(0);
+            }
+            if (!parentTriangles.isEmpty()) {
+                for (int i = 0; i < parentTriangles.size(); i++) {
+                    parentTriangles.get(i).setLeft(currTriangles.get(i));
+                    parentTriangles.get(i).setRight(currTriangles.get(i + 1));
+                }
+            }
+            parentTriangles = currTriangles;
             line = br.readLine();
         }
         br.close();
